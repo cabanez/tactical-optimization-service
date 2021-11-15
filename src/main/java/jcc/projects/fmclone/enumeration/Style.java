@@ -1,0 +1,15 @@
+package jcc.projects.fmclone.enumeration;
+
+public enum Style
+{
+	CONTROL_POSSESSION,
+	GEGENPRESS,
+	TIKI_TAKA,
+	VERTICAL_TIKI_TAKA,
+	WING_PLAY,
+	ROUTE_ONE,
+	FLUID_COUNTER_ATTACK,
+	DIRECT_COUNTER_ATTACK,
+	CATENACCIO,
+	PARK_THE_BUS
+}
