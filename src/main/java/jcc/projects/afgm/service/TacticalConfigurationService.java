@@ -1,4 +1,4 @@
-package jcc.projects.fmclone.service;
+package jcc.projects.afgm.service;
 
 import org.springframework.stereotype.Service;
 

@@ -1,9 +1,9 @@
-package jcc.projects.fmclone.domain;
+package jcc.projects.afgm.domain;
 
-import jcc.projects.fmclone.enumeration.DefensiveWidth;
-import jcc.projects.fmclone.enumeration.LineDepth;
-import jcc.projects.fmclone.enumeration.PressingIntensity;
-import jcc.projects.fmclone.enumeration.TackleApproach;
+import jcc.projects.afgm.enumeration.outpossession.DefensiveWidth;
+import jcc.projects.afgm.enumeration.outpossession.LineDepth;
+import jcc.projects.afgm.enumeration.outpossession.PressingIntensity;
+import jcc.projects.afgm.enumeration.outpossession.TackleApproach;
 
 public class OutOfPossessionPhase
 {

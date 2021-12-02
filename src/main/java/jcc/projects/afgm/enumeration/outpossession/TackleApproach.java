@@ -1,4 +1,4 @@
-package jcc.projects.fmclone.enumeration;
+package jcc.projects.afgm.enumeration.outpossession;
 
 public enum TackleApproach
 {

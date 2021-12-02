@@ -1,8 +1,8 @@
-package jcc.projects.fmclone.domain;
+package jcc.projects.afgm.domain;
 
-import jcc.projects.fmclone.enumeration.Formation;
-import jcc.projects.fmclone.enumeration.Mentality;
-import jcc.projects.fmclone.enumeration.Style;
+import jcc.projects.afgm.enumeration.Formation;
+import jcc.projects.afgm.enumeration.Mentality;
+import jcc.projects.afgm.enumeration.Style;
 
 public class Tactic
 {
