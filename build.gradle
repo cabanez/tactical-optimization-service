@@ -7,7 +7,7 @@ plugins {
 apply plugin: 'java'
 apply plugin: 'io.spring.dependency-management'
 
-group = 'jcc.projects.association-football-game-model'
+group = 'jcc.projects.tactical-optimization-tool'
 version = '0.0.1-SNAPSHOT'
 
 java {
