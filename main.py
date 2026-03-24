@@ -7,8 +7,15 @@ An LLM-powered system for tactical formation optimization with two modes:
 """
 
 import sys
+import os
 import argparse
+from collections import Counter
 from typing import Dict, Any
+
+# Add src to path for imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+
+from tactical_optimization.players import players
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -18,9 +25,9 @@ def parse_arguments() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode",
-        choices=["select", "modify"],
+        choices=["select", "modify", "depth"],
         default="select",
-        help="Operation mode: 'select' for optimal formation from full squad, 'modify' for formation adaptation to available players (default: select)"
+        help="Operation mode: 'select' for optimal formation from full squad, 'modify' for formation adaptation to available players, 'depth' for squad depth summary (default: select)"
     )
     parser.add_argument(
         "--verbose",
@@ -50,6 +57,38 @@ def select_optimal_formation(parameters: Dict[str, Any]) -> Dict[str, Any]:
     }
     
     return recommendation
+
+
+def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
+    """Summarize squad depth by primary and secondary positions."""
+    primary_counter = Counter()
+    secondary_counter = Counter()
+
+    for player_info in squad.values():
+        primary = player_info.get("primary")
+        secondary = player_info.get("secondary")
+
+        if primary:
+            primary_counter[primary] += 1
+        if secondary:
+            secondary_counter[secondary] += 1
+
+    combined = {}
+    for position in sorted(set(primary_counter) | set(secondary_counter)):
+        primary_count = primary_counter.get(position, 0)
+        secondary_count = secondary_counter.get(position, 0)
+        combined[position] = {
+            "primary": primary_count,
+            "secondary": secondary_count,
+            "total": primary_count + secondary_count,
+        }
+
+    return {
+        "total_players": len(squad),
+        "primary_depth": dict(primary_counter),
+        "secondary_depth": dict(secondary_counter),
+        "combined_depth": combined,
+    }
 
 
 def modify_formation_for_available_players(parameters: Dict[str, Any]) -> Dict[str, Any]:
@@ -87,18 +126,38 @@ def main() -> int:
             result = select_optimal_formation({})
             operation_title = "OPTIMAL FORMATION SELECTION"
             formation_key = "recommended_formation"
-        else:  # mode == "modify"
+            print_summary = True
+        elif args.mode == "modify":
             result = modify_formation_for_available_players({})
             operation_title = "FORMATION MODIFICATION"
             formation_key = "adapted_formation"
-        
+            print_summary = True
+        else:  # mode == "depth"
+            result = get_squad_depth_breakdown(players)
+            operation_title = "SQUAD DEPTH BREAKDOWN"
+            print_summary = False
+
         # Display results
         print("\n" + "=" * 50)
         print(operation_title)
         print("=" * 50)
-        print(f"Formation: {result[formation_key]}")
-        print(f"Confidence: {result['confidence']:.0%}")
-        print(f"Reasoning: {result['reasoning']}")
+
+        if print_summary:
+            print(f"Formation: {result[formation_key]}")
+            print(f"Confidence: {result['confidence']:.0%}")
+            print(f"Reasoning: {result['reasoning']}")
+        else:
+            print(f"Total players: {result['total_players']}")
+            print("Primary depth:")
+            for k, v in sorted(result["primary_depth"].items()):
+                print(f"  {k}: {v}")
+            print("Secondary depth:")
+            for k, v in sorted(result["secondary_depth"].items()):
+                print(f"  {k}: {v}")
+            print("Combined depth:")
+            for k, v in sorted(result["combined_depth"].items()):
+                print(f"  {k}: primary={v['primary']} secondary={v['secondary']} total={v['total']}")
+
         print("=" * 50 + "\n")
         
         return 0
