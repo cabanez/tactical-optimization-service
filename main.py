@@ -15,7 +15,7 @@ from typing import Dict, Any
 # Add src to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-from tactical_optimization.players import players
+from tactical_optimization.data.players import players
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -149,13 +149,13 @@ def main() -> int:
         else:
             print(f"Total players: {result['total_players']}")
             print("Primary depth:")
-            for k, v in sorted(result["primary_depth"].items()):
+            for k, v in sorted(result["primary_depth"].items(), key=lambda x: x[1], reverse=True):
                 print(f"  {k}: {v}")
             print("Secondary depth:")
-            for k, v in sorted(result["secondary_depth"].items()):
+            for k, v in sorted(result["secondary_depth"].items(), key=lambda x: x[1], reverse=True):
                 print(f"  {k}: {v}")
             print("Combined depth:")
-            for k, v in sorted(result["combined_depth"].items()):
+            for k, v in sorted(result["combined_depth"].items(), key=lambda x: x[1]["total"], reverse=True):
                 print(f"  {k}: primary={v['primary']} secondary={v['secondary']} total={v['total']}")
 
         print("=" * 50 + "\n")
