@@ -10,13 +10,13 @@ An LLM-powered system for tactical formation optimization with three modes:
 import sys
 import os
 import argparse
-from collections import Counter
 from typing import Dict, Any
 
 # Add src to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from tactical_optimization.data.players import players
+from tactical_optimization.operations.operations import TacticalOperations
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
@@ -36,79 +36,6 @@ def parse_arguments() -> argparse.Namespace:
     )
     return parser.parse_args()
 
-def get_formation_for_full_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Select optimal tactical formation assuming all squad players are available.
-    
-    Args:
-        parameters: Dictionary containing team and tactical parameters
-        
-    Returns:
-        Dictionary containing recommended formation and reasoning
-    """
-    # Placeholder for LLM integration
-    print("Analyzing tactical parameters for optimal formation selection...")
-    
-    recommendation = {
-        "recommended_formation": "4-2-3-1",
-        "confidence": 0.85,
-        "reasoning": "Balanced formation with defensive stability and attacking options"
-    }
-    
-    return recommendation
-
-def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
-    """Summarize squad depth by primary and secondary positions."""
-    primary_counter = Counter()
-    secondary_counter = Counter()
-
-    for player_info in squad.values():
-        primary = player_info.get("primary")
-        secondary = player_info.get("secondary")
-
-        if primary:
-            primary_counter[primary] += 1
-        if secondary:
-            secondary_counter[secondary] += 1
-
-    combined = {}
-    for position in sorted(set(primary_counter) | set(secondary_counter)):
-        primary_count = primary_counter.get(position, 0)
-        secondary_count = secondary_counter.get(position, 0)
-        combined[position] = {
-            "primary": primary_count,
-            "secondary": secondary_count,
-            "total": primary_count + secondary_count,
-        }
-
-    return {
-        "total_players": len(squad),
-        "primary_depth": dict(primary_counter),
-        "secondary_depth": dict(secondary_counter),
-        "combined_depth": combined,
-    }
-
-def get_formation_for_partial_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Generate a modified formation for a given set of actually available players.
-    
-    Args:
-        parameters: Dictionary containing available players and tactical constraints
-        
-    Returns:
-        Dictionary containing adapted formation and reasoning
-    """
-    # Placeholder for LLM integration
-    print("Adapting formation for available players...")
-    
-    recommendation = {
-        "adapted_formation": "4-1-4-1",
-        "confidence": 0.78,
-        "reasoning": "Modified formation to accommodate player availability while maintaining tactical balance"
-    }
-    
-    return recommendation
-
 def main() -> int:
     """Main entry point for the application."""
     try:
@@ -119,17 +46,17 @@ def main() -> int:
         
         # Route to appropriate operation
         if args.mode == "full":
-            result = get_formation_for_full_availability({})
+            result = TacticalOperations.get_formation_for_full_availability({})
             operation_title = "OPTIMAL FORMATION SELECTION"
             formation_key = "recommended_formation"
             print_summary = True
         elif args.mode == "partial":
-            result = get_formation_for_partial_availability({})
+            result = TacticalOperations.get_formation_for_partial_availability({})
             operation_title = "FORMATION MODIFICATION"
             formation_key = "adapted_formation"
             print_summary = True
         else:  # mode == "depth"
-            result = get_squad_depth_breakdown(players)
+            result = TacticalOperations.get_squad_depth_breakdown(players)
             operation_title = "SQUAD DEPTH BREAKDOWN"
             print_summary = False
 
@@ -153,6 +80,9 @@ def main() -> int:
             print("Combined depth:")
             for k, v in sorted(result["combined_depth"].items(), key=lambda x: x[1]["total"], reverse=True):
                 print(f"  {k}: primary={v['primary']} secondary={v['secondary']} total={v['total']}")
+            print("Foot preference depth:")
+            for foot, count in sorted(result["foot_preference"].items()):
+                print(f"  {foot}: {count}")
 
         print("=" * 50 + "\n")
         

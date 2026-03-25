@@ -2,83 +2,238 @@ from typing import Dict
 
 players: Dict[str, Dict[str, str]] = {
     "Morgan Aquino": {
-        "primary": "GK"
+        "age": 23,
+        "foot ratings": {
+            "left": 20,
+            "right": 100
+        },
+        "positions": {
+            "primary": "GK"
+        }
     },
     "Makenna Gottschalk": {
-        "primary": "GK"
+           "age": 25,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "GK"
+        }
     },
     "Paige Almendariz": {
-        "primary": "DR",
-        "secondary": "WBR"
+        "age": 27,
+        "foot ratings": {
+            "left": 60,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DR",
+            "secondary": "WBR"
+        }
     },
     "Madison Murnin": {
-        "primary": "DL",
-        "secondary": "WBL"
+        "age": 26,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DL",
+            "secondary": "WBL"
+        }
     },
     "Chinyelu Asher": {
-        "primary": "MC",
-        "secondary": "AMC"
+        "age": 32,
+        "foot ratings": {
+            "left": 100,
+            "right": 70
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "AMC"
+        }
     },
     "Claire Constant": {
-        "primary": "DC"
+        "age": 25,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DC"
+        }
     },
     "Sydney Cummings": {
-        "primary": "DC"
+        "age": 26,
+        "foot ratings": {
+            "left": 100,
+            "right": 50
+        },
+        "positions": {
+            "primary": "DC"
+        }
     },
     "Ellie Gilbert": {
-        "primary": "MC",
-        "secondary": "DM"
+        "age": 22,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        }
     },
     "Susanna Fitch": {
-        "primary": "DR",
-        "secondary": "DM"
+        "age": 26,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DR",
+            "secondary": "DM"
+        }
     },
     "Alexis Theoret": {
-        "primary": "DM",
-        "secondary": "MC"
+        "age": 23,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DM",
+            "secondary": "MC"
+        }
     },
     "Grace Yango": {
-        "primary": "DM",
-        "secondary": "MC"
+        "age": 32,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DM",
+            "secondary": "MC"
+        }
     },
     "Katie Duong": {
-        "primary": "MC",
-        "secondary": "AMC"
+        "age": 24,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "AMC"
+        }
     },
     "Charlie Estcourt": {
-        "primary": "MC",
-        "secondary": "MR"
+        "age": 27,
+        "foot ratings": {
+            "left": 40,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "MR"
+        }
     },
     "Katrina Guillou": {
-        "primary": "AMC",
-        "secondary": "AML"
+        "age": 31,
+        "foot ratings": {
+            "left": 45,
+            "right": 100
+        },
+        "positions": {
+            "primary": "AMC",
+            "secondary": "AML"
+        }
     },
     "Jaydah Bedoya": {
-        "primary": "AMR",
-        "secondary": "ST"
+        "age": 23,
+        "foot ratings": {
+            "left": 100,
+            "right": 50
+        },
+        "positions": {
+            "primary": "AMR",
+            "secondary": "ST"
+        }
     },
     "Anna Bagley": {
-        "primary": "AMC",
-        "secondary": "AMC"
+        "age": 24,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "AMC",
+            "secondary": "AMC"
+        }
     },
     "Dasia Torbert": {
-        "primary": "AML",
-        "secondary": "AMR"
+        "age": 23,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "AML",
+            "secondary": "AMR"
+        }
     },
     "Emily Colton": {
-        "primary": "AMC",
-        "secondary": "MC"
+        "age": 22,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "AMC",
+            "secondary": "MC"
+        }
     },
     "Loza Abera": {
-        "primary": "ST"
+        "age": 27,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        }
     },
     "Margie Detrizio": {
-        "primary": "ST"
+        "age": 23,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        }
     },
     "Gianna Gourley": {
-        "primary": "ST"
+        "age": 24,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        }
     },
     "Carleigh Frilles": {
-        "primary": "ST"
+        "age": 23,
+        "foot ratings": {
+            "left": 40,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        }
     }
 }
+
