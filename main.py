@@ -1,9 +1,10 @@
 """
 Tactical Optimization Tool - Main Entry Point
 
-An LLM-powered system for tactical formation optimization with two modes:
+An LLM-powered system for tactical formation optimization with three modes:
 1. Formation Selection: Choose optimal formation assuming full squad availability
 2. Formation Modification: Adapt formation for actually available players
+3. Squad Depth Breakdown: Summarize squad depth by primary and secondary positions
 """
 
 import sys
@@ -17,7 +18,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from tactical_optimization.data.players import players
 
-
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
@@ -25,9 +25,9 @@ def parse_arguments() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode",
-        choices=["select", "modify", "depth"],
-        default="select",
-        help="Operation mode: 'select' for optimal formation from full squad, 'modify' for formation adaptation to available players, 'depth' for squad depth summary (default: select)"
+        choices=["full", "partial", "depth"],
+        default="depth",
+        help="Operation mode: 'full' for optimal formation from full squad, 'partial' for formation adaptation to available players, 'depth' for squad depth summary (default: depth)"
     )
     parser.add_argument(
         "--verbose",
@@ -36,8 +36,7 @@ def parse_arguments() -> argparse.Namespace:
     )
     return parser.parse_args()
 
-
-def select_optimal_formation(parameters: Dict[str, Any]) -> Dict[str, Any]:
+def get_formation_for_full_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
     """
     Select optimal tactical formation assuming all squad players are available.
     
@@ -57,7 +56,6 @@ def select_optimal_formation(parameters: Dict[str, Any]) -> Dict[str, Any]:
     }
     
     return recommendation
-
 
 def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
     """Summarize squad depth by primary and secondary positions."""
@@ -90,8 +88,7 @@ def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any
         "combined_depth": combined,
     }
 
-
-def modify_formation_for_available_players(parameters: Dict[str, Any]) -> Dict[str, Any]:
+def get_formation_for_partial_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
     """
     Generate a modified formation for a given set of actually available players.
     
@@ -112,7 +109,6 @@ def modify_formation_for_available_players(parameters: Dict[str, Any]) -> Dict[s
     
     return recommendation
 
-
 def main() -> int:
     """Main entry point for the application."""
     try:
@@ -122,13 +118,13 @@ def main() -> int:
             print(f"[INFO] Starting Tactical Optimization Tool (mode: {args.mode})")
         
         # Route to appropriate operation
-        if args.mode == "select":
-            result = select_optimal_formation({})
+        if args.mode == "full":
+            result = get_formation_for_full_availability({})
             operation_title = "OPTIMAL FORMATION SELECTION"
             formation_key = "recommended_formation"
             print_summary = True
-        elif args.mode == "modify":
-            result = modify_formation_for_available_players({})
+        elif args.mode == "partial":
+            result = get_formation_for_partial_availability({})
             operation_title = "FORMATION MODIFICATION"
             formation_key = "adapted_formation"
             print_summary = True
@@ -165,7 +161,6 @@ def main() -> int:
     except Exception as e:
         print(f"[ERROR] An error occurred: {e}", file=sys.stderr)
         return 1
-
 
 if __name__ == "__main__":
     sys.exit(main())
