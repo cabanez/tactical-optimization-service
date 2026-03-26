@@ -170,7 +170,7 @@ players: Dict[str, Dict[str, str]] = {
         },
         "positions": {
             "primary": "AMC",
-            "secondary": "AMC"
+            "secondary": "CM"
         }
     },
     "Dasia Torbert": {

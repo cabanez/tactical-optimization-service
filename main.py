@@ -16,7 +16,8 @@ from typing import Dict, Any
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from tactical_optimization.data.players import players
-from tactical_optimization.operations.operations import TacticalOperations
+from tactical_optimization.operations.squad import SquadOperations
+from tactical_optimization.operations.formation_matching import FormationOperations
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
@@ -46,17 +47,17 @@ def main() -> int:
         
         # Route to appropriate operation
         if args.mode == "full":
-            result = TacticalOperations.get_formation_for_full_availability({})
+            result = FormationOperations.get_formation_for_full_availability({})
             operation_title = "OPTIMAL FORMATION SELECTION"
             formation_key = "recommended_formation"
             print_summary = True
         elif args.mode == "partial":
-            result = TacticalOperations.get_formation_for_partial_availability({})
+            result = FormationOperations.get_formation_for_partial_availability({})
             operation_title = "FORMATION MODIFICATION"
             formation_key = "adapted_formation"
             print_summary = True
         else:  # mode == "depth"
-            result = TacticalOperations.get_squad_depth_breakdown(players)
+            result = SquadOperations.get_squad_depth_breakdown(players)
             operation_title = "SQUAD DEPTH BREAKDOWN"
             print_summary = False
 

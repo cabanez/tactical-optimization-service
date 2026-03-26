@@ -1,28 +1,7 @@
 from typing import Dict, Any
 from collections import Counter
 
-class TacticalOperations:
-    @staticmethod
-    def get_formation_for_full_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Select optimal tactical formation assuming all squad players are available.
-        
-        Args:
-            parameters: Dictionary containing team and tactical parameters
-            
-        Returns:
-            Dictionary containing recommended formation and reasoning
-        """
-        # Placeholder for LLM integration
-        print("Analyzing tactical parameters for optimal formation selection...")
-        
-        recommendation = {
-            "recommended_formation": "4-2-3-1",
-            "confidence": 0.85,
-            "reasoning": "Balanced formation with defensive stability and attacking options"
-        }
-        
-        return recommendation
+class SquadOperations:
 
     @staticmethod
     def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
@@ -70,25 +49,3 @@ class TacticalOperations:
             "combined_depth": combined,
             "foot_preference": foot_preference_counts,
         }
-
-    @staticmethod
-    def get_formation_for_partial_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Generate a modified formation for a given set of actually available players.
-        
-        Args:
-            parameters: Dictionary containing available players and tactical constraints
-            
-        Returns:
-            Dictionary containing adapted formation and reasoning
-        """
-        # Placeholder for LLM integration
-        print("Adapting formation for available players...")
-        
-        recommendation = {
-            "adapted_formation": "4-1-4-1",
-            "confidence": 0.78,
-            "reasoning": "Modified formation to accommodate player availability while maintaining tactical balance"
-        }
-        
-        return recommendation
