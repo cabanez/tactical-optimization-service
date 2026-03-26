@@ -63,7 +63,10 @@ class FormationOperations:
                 candidates = []
                 for player in available:
                     if player.get("primary") == position:
-                        candidates.append((2, player))
+                        if player.get("secondary") is None or player.get("secondary") == "":
+                            candidates.append((3, player))
+                        else:
+                            candidates.append((2, player))
                     elif player.get("secondary") == position:
                         candidates.append((1, player))
 
@@ -92,7 +95,7 @@ class FormationOperations:
                 continue
 
             slots_count = sum(int(v) for v in formation_map.values())
-            max_for_formation = slots_count * 2
+            max_for_formation = slots_count * 3
 
             if formation_score > best["score"]:
                 best.update({
@@ -113,7 +116,7 @@ class FormationOperations:
         confidence = round(best["score"] / best["max_score"], 2) if best["max_score"] > 0 else 0.0
         reasoning = (
             f"Selected formation {best['formation']} with score {best['score']} (max {best['max_score']}). "
-            f"Assigned players to positions with +2 for primary, +1 for secondary." 
+            f"Assigned players to positions with +3 for primary with no secondary, +2 for primary with secondary, and +1 for secondary only." 
         )
 
         return {
