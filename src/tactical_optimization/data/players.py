@@ -32,6 +32,16 @@ players: Dict[str, Dict[str, str]] = {
             "secondary": "WBR"
         }
     },
+    "Justina Gaynor": {
+        "age": 23,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DR"
+        }
+    },
     "Madison Murnin": {
         "age": 26,
         "foot ratings": {
@@ -107,7 +117,7 @@ players: Dict[str, Dict[str, str]] = {
             "secondary": "MC"
         }
     },
-    "Grace Yango": {
+    "Jeannette Yango": {
         "age": 32,
         "foot ratings": {
             "left": 50,
@@ -116,17 +126,6 @@ players: Dict[str, Dict[str, str]] = {
         "positions": {
             "primary": "DM",
             "secondary": "MC"
-        }
-    },
-    "Katie Duong": {
-        "age": 24,
-        "foot ratings": {
-            "left": 50,
-            "right": 100
-        },
-        "positions": {
-            "primary": "MC",
-            "secondary": "AMC"
         }
     },
     "Charlie Estcourt": {
@@ -138,6 +137,17 @@ players: Dict[str, Dict[str, str]] = {
         "positions": {
             "primary": "MC",
             "secondary": "MR"
+        }
+    },
+    "Hannah Richardson": {
+        "age": 25,
+        "foot ratings": {
+            "left": 35,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MR",
+            "secondary": "DR"
         }
     },
     "Katrina Guillou": {
@@ -205,14 +215,15 @@ players: Dict[str, Dict[str, str]] = {
             "primary": "ST"
         }
     },
-    "Margie Detrizio": {
-        "age": 23,
+    "Alyssa Walker": {
+        "age": 27,
         "foot ratings": {
-            "left": 35,
+            "left": 55,
             "right": 100
         },
         "positions": {
-            "primary": "ST"
+            "primary": "AMC",
+            "secondary": "ST"
         }
     },
     "Gianna Gourley": {
@@ -236,4 +247,3 @@ players: Dict[str, Dict[str, str]] = {
         }
     }
 }
-

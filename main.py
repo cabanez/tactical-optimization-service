@@ -7,17 +7,19 @@ An LLM-powered system for tactical formation optimization with three modes:
 3. Squad Depth Breakdown: Summarize squad depth by primary and secondary positions
 """
 
-import sys
-import os
 import argparse
-from typing import Dict, Any
+import os
+import sys
 
-# Add src to path for imports
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+# Add 'src' directory to Python path to enable imports
+src_path = os.path.join(os.path.dirname(__file__), 'src')
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
 
+# Import local modules
 from tactical_optimization.data.players import players
-from tactical_optimization.operations.squad import SquadOperations
 from tactical_optimization.operations.formation_matching import FormationOperations
+from tactical_optimization.operations.squad import SquadOperations   
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
