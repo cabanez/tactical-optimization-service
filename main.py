@@ -2,9 +2,8 @@
 Tactical Optimization Tool - Main Entry Point
 
 An LLM-powered system for tactical formation optimization with three modes:
-1. Formation Selection: Choose optimal formation assuming full squad availability
-2. Formation Modification: Adapt formation for actually available players
-3. Squad Depth Breakdown: Summarize squad depth by primary and secondary positions
+1. Formation Selection: Choose optimal formation based on availability
+2. Squad Depth Breakdown: Summarize squad depth by primary and secondary positions
 """
 
 import argparse
@@ -28,9 +27,9 @@ def parse_arguments() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode",
-        choices=["full", "partial", "depth"],
+        choices=["full", "depth"],
         default="depth",
-        help="Operation mode: 'full' for optimal formation from full squad, 'partial' for formation adaptation to available players, 'depth' for squad depth summary (default: depth)"
+        help="Operation mode: 'full' for optimal formation from full squad, 'depth' for squad depth summary (default: depth)"
     )
     parser.add_argument(
         "--verbose",
@@ -49,14 +48,9 @@ def main() -> int:
         
         # Route to appropriate operation
         if args.mode == "full":
-            result = FormationOperations.get_formation_for_full_availability({})
-            operation_title = "OPTIMAL FORMATION SELECTION"
-            formation_key = "recommended_formation"
-            print_summary = True
-        elif args.mode == "partial":
-            result = FormationOperations.get_formation_for_partial_availability({})
-            operation_title = "FORMATION MODIFICATION"
-            formation_key = "adapted_formation"
+            result = FormationOperations.get_best_formations_for_full_availability({})
+            operation_title = "OPTIMAL FORMATION SELECTIONS"
+            formation_key = "recommended_formations"
             print_summary = True
         else:  # mode == "depth"
             result = SquadOperations.get_squad_depth_breakdown(players)
@@ -70,7 +64,6 @@ def main() -> int:
 
         if print_summary:
             print(f"Formation: {result[formation_key]}")
-            print(f"Confidence: {result['confidence']:.0%}")
             print(f"Reasoning: {result['reasoning']}")
         else:
             print(f"Total players: {result['total_players']}")

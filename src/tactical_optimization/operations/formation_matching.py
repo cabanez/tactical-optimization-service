@@ -7,11 +7,12 @@ from tactical_optimization.data.players import players as default_players
 
 class FormationOperations:
     @staticmethod
-    def get_formation_for_full_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
+    def get_best_formations_for_full_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
         """
         Select optimal formation assuming all squad players are available.
 
         The algorithm scores each candidate formation as follows:
+        - +3 points for each player assigned to their primary position without a secondary
         - +2 points for each player assigned to their primary position
         - +1 point for each player assigned to their secondary position
         - Formation is invalid if any required position cannot be filled
@@ -26,44 +27,43 @@ class FormationOperations:
 
         # Normalize players: support dict keyed by name or list of player dicts
         players_source = parameters.get("players") or parameters.get("squad") or default_players
+        players_list = []
+
         if isinstance(players_source, dict):
-            players_list = []
             for name, info in players_source.items():
                 primary = info.get("positions", {}).get("primary")
                 secondary = info.get("positions", {}).get("secondary")
-                if primary:
+                available = info.get("available", False)  # Default to False if not specified
+                if primary and available:
                     players_list.append({"name": name, "primary": primary, "secondary": secondary})
         elif isinstance(players_source, list):
-            players_list = []
             for item in players_source:
                 if isinstance(item, dict):
-                    players_list.append({
-                        "name": item.get("name"),
-                        "primary": item.get("primary") or (item.get("positions", {}).get("primary") if item.get("positions") else None),
-                        "secondary": item.get("secondary") or (item.get("positions", {}).get("secondary") if item.get("positions") else None),
-                    })
-        else:
-            players_list = []
+                    p_name = item.get("name")
+                    primary = item.get("primary") or (item.get("positions", {}).get("primary") if item.get("positions") else None)
+                    secondary = item.get("secondary") or (item.get("positions", {}).get("secondary") if item.get("positions") else None)
+                    available = item.get("available", False)  # Default to False
+                    if primary and available:
+                        players_list.append({"name": p_name, "primary": primary, "secondary": secondary})
+        # else: players_list remains empty
 
         formations_source = parameters.get("formations") or default_formations
 
-        def required_slots(formation_map: Dict[str, int]):
+        def score_formation(formation_map: Dict[str, int]):
+            # Inline required_slots logic
             slots = []
             for pos, count in formation_map.items():
                 slots.extend([pos] * int(count))
-            return slots
 
-        def score_formation(formation_map: Dict[str, int]):
-            slots = required_slots(formation_map)
             available = players_list.copy()
-            assignment = []
             total_score = 0
+            assignment = []
 
             for position in slots:
                 candidates = []
                 for player in available:
                     if player.get("primary") == position:
-                        if player.get("secondary") is None or player.get("secondary") == "":
+                        if not player.get("secondary") or player.get("secondary") == "":
                             candidates.append((3, player))
                         else:
                             candidates.append((2, player))
@@ -81,13 +81,8 @@ class FormationOperations:
 
             return True, total_score, assignment
 
-        best = {
-            "formation": None,
-            "score": -1,
-            "max_score": 0,
-            "assignment": [],
-            "is_valid": False,
-        }
+        # Collect all valid formations
+        valid_formations = []
 
         for formation_name, formation_map in formations_source.items():
             valid, formation_score, assignment = score_formation(formation_map)
@@ -97,54 +92,33 @@ class FormationOperations:
             slots_count = sum(int(v) for v in formation_map.values())
             max_for_formation = slots_count * 3
 
-            if formation_score > best["score"]:
-                best.update({
-                    "formation": formation_name,
-                    "score": formation_score,
-                    "max_score": max_for_formation,
-                    "assignment": assignment,
-                    "is_valid": True,
-                })
+            valid_formations.append({
+                "formation": formation_name,
+                "score": formation_score,
+                "max_score": max_for_formation,
+                "confidence": round(formation_score / max_for_formation, 2) if max_for_formation > 0 else 0.0,
+            })
 
-        if not best["is_valid"]:
+        # Sort by score descending
+        valid_formations.sort(key=lambda x: x["score"], reverse=True)
+
+        # Take top 3
+        top_3 = valid_formations[:3]
+
+        if not top_3:
             return {
-                "recommended_formation": None,
-                "confidence": 0.0,
+                "recommended_formations": [],
                 "reasoning": "No valid formation could be filled with the available players.",
             }
 
-        confidence = round(best["score"] / best["max_score"], 2) if best["max_score"] > 0 else 0.0
+        # Generate reasoning
         reasoning = (
-            f"Selected formation {best['formation']} with score {best['score']} (max {best['max_score']}). "
-            f"Assigned players to positions with +3 for primary with no secondary, +2 for primary with secondary, and +1 for secondary only." 
+            "Top formations ranked by assignment score (primary=2 or 3, secondary=1). "
+            "Best possible score per formation is based on all players in primary roles."
         )
 
         return {
-            "recommended_formation": best["formation"],
-            "confidence": confidence,
+            "recommended_formations": top_3,
             "reasoning": reasoning,
-            "score": best["score"],
-            "assignment": best["assignment"],
+            "count": len(top_3)
         }
-
-    @staticmethod
-    def get_formation_for_partial_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Generate a modified formation for a given set of actually available players.
-        
-        Args:
-            parameters: Dictionary containing available players and tactical constraints
-            
-        Returns:
-            Dictionary containing adapted formation and reasoning
-        """
-        # Placeholder for LLM integration
-        print("Adapting formation for available players...")
-        
-        recommendation = {
-            "adapted_formation": "4-1-4-1",
-            "confidence": 0.78,
-            "reasoning": "Modified formation to accommodate player availability while maintaining tactical balance"
-        }
-        
-        return recommendation

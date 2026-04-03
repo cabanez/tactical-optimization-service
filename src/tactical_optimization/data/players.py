@@ -1,249 +1,557 @@
 from typing import Dict
 
 players: Dict[str, Dict[str, str]] = {
-    "Morgan Aquino": {
-        "age": 23,
+    "Jake Eastwood": {
+        "age": 29,
         "foot ratings": {
-            "left": 20,
+            "left": 45,
             "right": 100
         },
         "positions": {
             "primary": "GK"
-        }
+        },
+        "available": True
     },
-    "Makenna Gottschalk": {
-           "age": 25,
+    "Ben Hughes": {
+           "age": 22,
         "foot ratings": {
             "left": 35,
             "right": 100
         },
         "positions": {
             "primary": "GK"
-        }
+        },
+        "available": True
     },
-    "Paige Almendariz": {
-        "age": 27,
+    "Zak Massoud": {
+        "age": 17,
+        "foot ratings": {
+            "left": 45,
+            "right": 100
+        },
+        "positions": {
+            "primary": "GK"
+        },
+        "available": False
+    },
+    "Blade Earley": {
+        "age": 17,
         "foot ratings": {
             "left": 60,
             "right": 100
         },
         "positions": {
-            "primary": "DR",
-            "secondary": "WBR"
-        }
+            "primary": "GK"
+        },
+        "available": False
     },
-    "Justina Gaynor": {
-        "age": 23,
+    "Jasper Briggs": {
+        "age": 18,
         "foot ratings": {
-            "left": 50,
+            "left": 75,
             "right": 100
         },
         "positions": {
-            "primary": "DR"
-        }
-    },
-    "Madison Murnin": {
-        "age": 26,
-        "foot ratings": {
-            "left": 50,
-            "right": 100
+            "primary": "GK"
         },
-        "positions": {
-            "primary": "DL",
-            "secondary": "WBL"
-        }
+        "available": False
     },
-    "Chinyelu Asher": {
-        "age": 32,
+    "Ben Purrington": {
+        "age": 29,
         "foot ratings": {
             "left": 100,
-            "right": 70
+            "right": 45
         },
         "positions": {
-            "primary": "MC",
-            "secondary": "AMC"
-        }
+            "primary": "DC",
+            "secondary": "DL"
+        },
+        "available": True
     },
-    "Claire Constant": {
-        "age": 25,
+    "Jamie Murefu": {
+        "age": 16,
         "foot ratings": {
-            "left": 50,
-            "right": 100
+            "left": 100,
+            "right": 60
         },
         "positions": {
-            "primary": "DC"
-        }
+            "primary": "WBL",
+            "secondary": "DL"
+        },
+        "available": False
     },
-    "Sydney Cummings": {
-        "age": 26,
+    "Zak Bradshaw": {
+        "age": 22,
         "foot ratings": {
             "left": 100,
             "right": 50
         },
         "positions": {
-            "primary": "DC"
-        }
-    },
-    "Ellie Gilbert": {
-        "age": 22,
-        "foot ratings": {
-            "left": 50,
-            "right": 100
+            "primary": "WBL",
+            "secondary": "DL"
         },
-        "positions": {
-            "primary": "MC",
-            "secondary": "DM"
-        }
+        "available": True
     },
-    "Susanna Fitch": {
-        "age": 26,
+    "James Gibbons": {
+        "age": 27,
         "foot ratings": {
             "left": 35,
             "right": 100
         },
         "positions": {
-            "primary": "DR",
-            "secondary": "DM"
-        }
+            "primary": "DC",
+            "secondary": "DR"
+        },
+        "available": True
     },
-    "Alexis Theoret": {
-        "age": 23,
+    "Adam Mayor": {
+        "age": 21,
         "foot ratings": {
-            "left": 50,
-            "right": 100
+            "left": 100,
+            "right": 30
         },
         "positions": {
-            "primary": "DM",
-            "secondary": "MC"
-        }
+            "primary": "ML",
+            "secondary": "WBL"
+        },
+        "available": True
     },
-    "Jeannette Yango": {
-        "age": 32,
+    "Kelland Watts": {
+        "age": 26,
         "foot ratings": {
-            "left": 50,
-            "right": 100
+            "left": 100,
+            "right": 60
         },
         "positions": {
-            "primary": "DM",
-            "secondary": "MC"
-        }
+            "primary": "DC"
+        },
+        "available": True
     },
-    "Charlie Estcourt": {
-        "age": 27,
+    "Zak Sowden-Fletcher": {
+        "age": 17,
+        "foot ratings": {
+            "left": 100,
+            "right": 35
+        },
+        "positions": {
+            "primary": "DC"
+        },
+        "available": False
+    },
+    "Shane McLoughlin": {
+        "age": 28,
         "foot ratings": {
             "left": 40,
             "right": 100
         },
         "positions": {
             "primary": "MC",
-            "secondary": "MR"
-        }
+            "secondary": "DM"
+        },
+        "available": True
     },
-    "Hannah Richardson": {
+    "Liam Bennett": {
+        "age": 24,
+        "foot ratings": {
+            "left": 60,
+            "right": 100
+        },
+        "positions": {
+            "primary": "WBR",
+            "secondary": "DR"
+        },
+        "available": True
+    },
+    "James Brophy": {
+        "age": 31,
+        "foot ratings": {
+            "left": 100,
+            "right": 45
+        },
+        "positions": {
+            "primary": "ML",
+            "secondary": "WBL"
+        },
+        "available": True
+    },
+    "Michael Morrison": {
+        "age": 37,
+        "foot ratings": {
+            "left": 40,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DC"
+        },
+        "available": True
+    },
+    "Mamadou Jobe": {
+        "age": 22,
+        "foot ratings": {
+            "left": 45,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DC"
+        },
+        "available": True
+    },
+    "Sean Raggett": {
+        "age": 31,
+        "foot ratings": {
+            "left": 40,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DC"
+        },
+        "available": True
+    },
+    "Zeno Ibsen Rossi": {
         "age": 25,
         "foot ratings": {
             "left": 35,
             "right": 100
         },
         "positions": {
-            "primary": "MR",
-            "secondary": "DR"
-        }
+            "primary": "DC"
+        },
+        "available": True
     },
-    "Katrina Guillou": {
+    "Jordan Yakubu": {
+        "age": 17,
+        "foot ratings": {
+            "left": 40,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DC"
+        },
+        "available": False
+    },
+    "Dempsey Crace": {
+        "age": 17,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DC"
+        },
+        "available": False
+    },
+    "Lennon King": {
+        "age": 17,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": False
+    },
+    "Dominic Ball": {
+        "age": 30,
+        "foot ratings": {
+            "left": 30,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DM",
+            "secondary": "DC"
+        },
+        "available": True
+    },
+    "Harry Dawson": {
+        "age": 19,
+        "foot ratings": {
+            "left": 40,
+            "right": 100
+        },
+        "positions": {
+            "primary": "DR",
+            "secondary": "WBR"
+        },
+        "available": False
+    },
+    "Korey Smith": {
+        "age": 34,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": True
+    },
+    "George Hoddle": {
+        "age": 20,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": False
+    },
+    "Daniel Herd": {
+        "age": 17,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": False
+    },
+    "Adewale Komolafe": {
+        "age": 17,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": False
+    },
+    "Freddie Jolland": {
+        "age": 17,
+        "foot ratings": {
+            "left": 60,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": False
+    },
+    "Pelly-Ruddock Mpanzu": {
         "age": 31,
         "foot ratings": {
-            "left": 45,
+            "left": 30,
             "right": 100
         },
         "positions": {
-            "primary": "AMC",
-            "secondary": "AML"
-        }
+            "primary": "MC",
+            "secondary": "DM"
+        },
+        "available": True
     },
-    "Jaydah Bedoya": {
-        "age": 23,
+    "Daniel Ndeda": {
+        "age": 17,
         "foot ratings": {
             "left": 100,
-            "right": 50
+            "right": 45
         },
         "positions": {
-            "primary": "AMR",
-            "secondary": "ST"
-        }
-    },
-    "Anna Bagley": {
-        "age": 24,
-        "foot ratings": {
-            "left": 35,
-            "right": 100
+            "primary": "AML",
+            "secondary": "ML"
         },
-        "positions": {
-            "primary": "AMC",
-            "secondary": "CM"
-        }
+        "available": False
     },
-    "Dasia Torbert": {
-        "age": 23,
+    "Sullay Kaikai": {
+        "age": 30,
         "foot ratings": {
             "left": 35,
             "right": 100
         },
         "positions": {
             "primary": "AML",
-            "secondary": "AMR"
-        }
+            "secondary": "AMC"
+        },
+        "available": True
     },
-    "Emily Colton": {
+    "MacDonald Murefu": {
+        "age": 16,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST",
+            "secondary": "AML"
+        },
+        "available": False
+    },
+    "Shayne Lavery": {
+        "age": 27,
+        "foot ratings": {
+            "left": 45,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST",
+            "secondary": "AML"
+        },
+        "available": True
+    },
+    "Louis Appéré": {
+        "age": 26,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST",
+            "secondary": "AML"
+        },
+        "available": True
+    },
+    "Elliott Nevitt": {
+        "age": 29,
+        "foot ratings": {
+            "left": 45,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        },
+        "available": True
+    },
+    "Jahrel McKoy": {
+        "age": 17,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC"
+        },
+        "available": False
+    },
+    "Ryan Gray": {
+        "age": 17,
+        "foot ratings": {
+            "left": 55,
+            "right": 100
+        },
+        "positions": {
+            "primary": "MC"
+        },
+        "available": False
+    },
+    "Glenn McConnell": {
+        "age": 20,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "AMC",
+            "secondary": "AML"
+        },
+        "available": False
+    },
+    "Ben Knight": {
+        "age": 23,
+        "foot ratings": {
+            "left": 100,
+            "right": 30
+        },
+        "positions": {
+            "primary": "AMR",
+            "secondary": "AMC"
+        },
+        "available": True
+    },
+    "Elias Kachunga": {
+        "age": 33,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "AMC",
+            "secondary": "AMR"
+        },
+        "available": True
+    },
+    "Kylian Kouassi": {
         "age": 22,
         "foot ratings": {
             "left": 55,
             "right": 100
         },
         "positions": {
-            "primary": "AMC",
-            "secondary": "MC"
-        }
+            "primary": "ST"
+        },
+        "available": True
     },
-    "Loza Abera": {
-        "age": 27,
+    "Ryan Loft": {
+        "age": 28,
         "foot ratings": {
-            "left": 35,
+            "left": 45,
             "right": 100
         },
         "positions": {
             "primary": "ST"
-        }
+        },
+        "available": True
     },
-    "Alyssa Walker": {
-        "age": 27,
+    "George Munday": {
+        "age": 18,
         "foot ratings": {
-            "left": 55,
+            "left": 45,
             "right": 100
         },
         "positions": {
-            "primary": "AMC",
-            "secondary": "ST"
-        }
+            "primary": "ST"
+        },
+        "available": False
     },
-    "Gianna Gourley": {
-        "age": 24,
+    "Samuel Okolie": {
+        "age": 18,
         "foot ratings": {
             "left": 50,
             "right": 100
         },
         "positions": {
             "primary": "ST"
-        }
+        },
+        "available": False
     },
-    "Carleigh Frilles": {
-        "age": 23,
+    "Daniel Efobi": {
+        "age": 17,
         "foot ratings": {
-            "left": 40,
+            "left": 45,
             "right": 100
         },
         "positions": {
             "primary": "ST"
-        }
+        },
+        "available": False
+    },
+    "Lohan McDougald": {
+        "age": 17,
+        "foot ratings": {
+            "left": 50,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        },
+        "available": False
+    },
+    "Jahkyah Ebanks-Blake": {
+        "age": 17,
+        "foot ratings": {
+            "left": 60,
+            "right": 100
+        },
+        "positions": {
+            "primary": "ST"
+        },
+        "available": False
     }
 }
