@@ -16,7 +16,7 @@ if src_path not in sys.path:
     sys.path.insert(0, src_path)
 
 # Import local modules
-from tactical_optimization.data.players import players
+from tactical_optimization.data.players_tr import players
 from tactical_optimization.operations.formation_matching import FormationOperations
 from tactical_optimization.operations.squad import SquadOperations   
 
@@ -48,12 +48,13 @@ def main() -> int:
         
         # Route to appropriate operation
         if args.mode == "full":
-            result = FormationOperations.get_best_formations_for_full_availability({})
+            result = FormationOperations.get_best_formations_for_availability({})
             operation_title = "OPTIMAL FORMATION SELECTIONS"
             formation_key = "recommended_formations"
             print_summary = True
         else:  # mode == "depth"
             result = SquadOperations.get_squad_depth_breakdown(players)
+            SquadOperations.produce_squad_depth_spreadsheet(players)
             operation_title = "SQUAD DEPTH BREAKDOWN"
             print_summary = False
 

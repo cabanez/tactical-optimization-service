@@ -1,13 +1,12 @@
 from typing import Dict, Any
-from collections import Counter
 
 from tactical_optimization.data.formations import formations as default_formations
-from tactical_optimization.data.players import players as default_players
+from tactical_optimization.data.players_tr import players as default_players
 
 
 class FormationOperations:
     @staticmethod
-    def get_best_formations_for_full_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
+    def get_best_formations_for_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
         """
         Select optimal formation assuming all squad players are available.
 
