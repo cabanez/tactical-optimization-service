@@ -2,6 +2,7 @@ import pandas as pd
 
 from typing import Dict, Any
 from collections import Counter
+from pathlib import Path
 
 class SquadOperations:
 
@@ -116,5 +117,13 @@ class SquadOperations:
         df = df[column_order]
 
         # Export to Excel
-        df.to_excel(filename, index=False)
-        print(f"Spreadsheet saved as {filename}")
+        downloads_folder = Path.home() / "Downloads"
+        # Raise an error if the Downloads folder does not exist or is not a diretory
+        if not downloads_folder.exists():
+            raise FileNotFoundError(f"Downloads folder does not exist: {downloads_folder}")
+        if not downloads_folder.is_dir():
+            raise NotADirectoryError(f"Path is not a directory: {downloads_folder}")
+        file_path = downloads_folder / filename
+
+        df.to_excel(file_path, index=False)
+        print(f"Spreadsheet saved as {file_path}")
