@@ -1,10 +1,18 @@
-import pandas as pd
+"""
+Squad operations for tactical optimization tool.
+"""
 
 from typing import Dict, Any
 from collections import Counter
 from pathlib import Path
 
+import pandas as pd
 class SquadOperations:
+    """
+    Squad Operations:
+    1. Get Squad Depth Breakdown: Summarize squad depth by primary and secondary positions and foot preferences.
+    2. Produce Squad Depth Spreadsheet: Export squad depth breakdown to an Excel spreadsheet with position columns populated only for primary and secondary positions.
+    """
 
     @staticmethod
     def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
@@ -17,7 +25,7 @@ class SquadOperations:
             # Get position info
             primary = player_info.get("positions", {}).get("primary")
             secondary = player_info.get("positions", {}).get("secondary")
-            
+
             # Get foot ratings
             left_rating = player_info.get("foot ratings", {}).get("left", 0)
             right_rating = player_info.get("foot ratings", {}).get("right", 0)
@@ -66,7 +74,7 @@ class SquadOperations:
 
         if not data:
             raise ValueError("Data dictionary is empty.")
-        
+
         # Define all possible position columns
         position_columns = ["GK", "DC", "DR", "DL", "DM", "WBR", "WBL", "MC", "MR", "ML", "AMC", "AML", "AMR", "ST"]
 
@@ -111,7 +119,7 @@ class SquadOperations:
 
          # Create DataFrame
         df = pd.DataFrame(rows)
-        
+
         # Set column order: Players, Age, Foot, then all positions
         column_order = ["Players", "Age", "Foot"] + position_columns
         df = df[column_order]

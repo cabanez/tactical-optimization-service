@@ -10,15 +10,15 @@ import argparse
 import os
 import sys
 
+# Import local modules
+from tactical_optimization.data.players_tr import players
+from tactical_optimization.operations.formation_matching import FormationOperations
+from tactical_optimization.operations.squad import SquadOperations
+
 # Add 'src' directory to Python path to enable imports
 src_path = os.path.join(os.path.dirname(__file__), 'src')
 if src_path not in sys.path:
     sys.path.insert(0, src_path)
-
-# Import local modules
-from tactical_optimization.data.players_tr import players
-from tactical_optimization.operations.formation_matching import FormationOperations
-from tactical_optimization.operations.squad import SquadOperations   
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
@@ -42,10 +42,10 @@ def main() -> int:
     """Main entry point for the application."""
     try:
         args = parse_arguments()
-        
+
         if args.verbose:
             print(f"[INFO] Starting Tactical Optimization Tool (mode: {args.mode})")
-        
+
         # Route to appropriate operation
         if args.mode == "full":
             result = FormationOperations.get_best_formations_for_availability({})
@@ -56,6 +56,7 @@ def main() -> int:
             result = SquadOperations.get_squad_depth_breakdown(players)
             SquadOperations.produce_squad_depth_spreadsheet(players)
             operation_title = "SQUAD DEPTH BREAKDOWN"
+            formation_key = ""
             print_summary = False
 
         # Display results
@@ -82,9 +83,9 @@ def main() -> int:
                 print(f"  {foot}: {count}")
 
         print("=" * 50 + "\n")
-        
+
         return 0
-        
+
     except Exception as e:
         print(f"[ERROR] An error occurred: {e}", file=sys.stderr)
         return 1

@@ -1,3 +1,7 @@
+"""
+Formations data for tactical optimization tool.
+"""
+
 formations = {
     "3-1-4-2": {"GK": 1, "DC": 3, "DM": 1, "MC": 2, "MR": 1, "ML": 1, "ST": 2},
     "3-4-1-2": {"GK": 1, "DC": 3, "DM": 2, "MC": 1, "WBR": 1, "WBL": 1, "ST": 2},

@@ -1,3 +1,7 @@
+"""
+Formation matching operations for tactical optimization tool.
+"""
+
 from typing import Dict, Any
 
 from tactical_optimization.data.formations import formations as default_formations
@@ -5,16 +9,20 @@ from tactical_optimization.data.players_tr import players as default_players
 
 
 class FormationOperations:
-    @staticmethod
-    def get_best_formations_for_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Select optimal formation assuming all squad players are available.
 
-        The algorithm scores each candidate formation as follows:
+    """Formation Operations:
+    1. Get Best Formations for Availability: Select optimal formation assuming all squad players are available, scoring based on primary and secondary position matches.
+    The algorithm scores each candidate formation as follows:
         - +3 points for each player assigned to their primary position without a secondary
         - +2 points for each player assigned to their primary position
         - +1 point for each player assigned to their secondary position
         - Formation is invalid if any required position cannot be filled
+    """
+
+    @staticmethod
+    def get_best_formations_for_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Select optimal formation assuming all squad players are available.
 
         Args:
             parameters: Dictionary containing team and parameters
@@ -22,6 +30,7 @@ class FormationOperations:
         Returns:
             Dictionary containing recommended formation and reasoning
         """
+
         print("Analyzing parameters for optimal formation selection...")
 
         # Normalize players: support dict keyed by name or list of player dicts

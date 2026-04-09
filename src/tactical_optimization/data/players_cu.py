@@ -1,3 +1,8 @@
+"""
+Players data for tactical optimization tool.
+Squad for Cambridge United
+"""
+
 from typing import Dict
 
 # Squad for Cambridge United

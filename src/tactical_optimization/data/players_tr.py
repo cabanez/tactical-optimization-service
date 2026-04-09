@@ -1,3 +1,8 @@
+"""
+Players data for tactical optimization tool.
+Squad for Tranmere Rovers
+"""
+
 from typing import Dict
 
 # Squad for Tranmere Rovers
