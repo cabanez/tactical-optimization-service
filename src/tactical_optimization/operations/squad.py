@@ -5,6 +5,8 @@ Squad operations for tactical optimization tool.
 from typing import Dict, Any
 from collections import Counter
 from pathlib import Path
+from openpyxl.styles import PatternFill
+from openpyxl import load_workbook
 
 import pandas as pd
 class SquadOperations:
@@ -83,7 +85,6 @@ class SquadOperations:
             # Start with basic attributes
             row = {
                 "Players": player_name,
-                "Age": player_data.get("Age", ""),
                 "Foot": ""
             }
 
@@ -120,8 +121,8 @@ class SquadOperations:
          # Create DataFrame
         df = pd.DataFrame(rows)
 
-        # Set column order: Players, Age, Foot, then all positions
-        column_order = ["Players", "Age", "Foot"] + position_columns
+        # Set column order: Players, Foot, then all positions
+        column_order = ["Players", "Foot"] + position_columns
         df = df[column_order]
 
         # Export to Excel
@@ -134,4 +135,39 @@ class SquadOperations:
         file_path = downloads_folder / filename
 
         df.to_excel(file_path, index=False)
+
+        # Apply formatting using openpyxl
+        workbook = load_workbook(file_path)
+        sheet = workbook.active
+
+        # Define fills
+        green_fill = PatternFill(start_color="00FF00", end_color="00FF00", fill_type="solid")  # Green
+        yellow_fill = PatternFill(start_color="FFFF00", end_color="FFFF00", fill_type="solid")  # Yellow
+
+        # Map column names to column indices
+        col_idx_map = {cell.value: cell.column for cell in sheet[1]}
+
+        # Iterate through rows (starting from row 2)
+        for row in sheet.iter_rows(min_row=2, max_row=sheet.max_row):
+            player_name = row[0].value
+            if not player_name:
+                continue
+
+            # Find corresponding data to get primary and secondary positions
+            player_data = data.get(player_name, {})
+            positions = player_data.get("positions", {})
+            primary = positions.get("primary")
+            secondary = positions.get("secondary")
+
+            # Apply formatting
+            if primary in col_idx_map:
+                col = col_idx_map[primary]
+                sheet.cell(row=row[0].row, column=col).fill = green_fill
+
+            if secondary in col_idx_map:
+                col = col_idx_map[secondary]
+                sheet.cell(row=row[0].row, column=col).fill = yellow_fill
+
+        # Save the styled workbook
+        workbook.save(file_path)
         print(f"Spreadsheet saved as {file_path}")

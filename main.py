@@ -10,15 +10,15 @@ import argparse
 import os
 import sys
 
-# Import local modules
-from tactical_optimization.data.players_tr import players
-from tactical_optimization.operations.formation_matching import FormationOperations
-from tactical_optimization.operations.squad import SquadOperations
-
 # Add 'src' directory to Python path to enable imports
 src_path = os.path.join(os.path.dirname(__file__), 'src')
 if src_path not in sys.path:
     sys.path.insert(0, src_path)
+
+# Import local modules
+from tactical_optimization.data.players_tr import players
+from tactical_optimization.operations.formation_matching import FormationOperations
+from tactical_optimization.operations.squad import SquadOperations
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
