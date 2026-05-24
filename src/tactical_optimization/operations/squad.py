@@ -2,7 +2,7 @@
 Squad operations for tactical optimization tool.
 """
 
-from typing import Dict, Any
+from typing import Dict, Any, List
 from collections import Counter
 from pathlib import Path
 from openpyxl.styles import PatternFill
@@ -17,20 +17,20 @@ class SquadOperations:
     """
 
     @staticmethod
-    def get_squad_depth_breakdown(squad: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
+    def get_squad_depth_breakdown(squad: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Summarize squad depth by primary and secondary positions and foot preferences."""
         primary_counter = Counter()
         secondary_counter = Counter()
         foot_preference_counts = {"Right": 0, "Left": 0, "Both": 0}
 
-        for player_name, player_info in squad.items():
+        for player_info in squad:
             # Get position info
-            primary = player_info.get("positions", {}).get("primary")
-            secondary = player_info.get("positions", {}).get("secondary")
+            primary = player_info.get("primaryPosition")
+            secondary = player_info.get("secondaryPosition")
 
             # Get foot ratings
-            left_rating = player_info.get("foot ratings", {}).get("left", 0)
-            right_rating = player_info.get("foot ratings", {}).get("right", 0)
+            left_rating = player_info.get("leftRating")
+            right_rating = player_info.get("rightRating")
 
             if primary:
                 primary_counter[primary] += 1
@@ -81,10 +81,10 @@ class SquadOperations:
         position_columns = ["GK", "DC", "DR", "DL", "DM", "WBR", "WBL", "MC", "MR", "ML", "AMC", "AML", "AMR", "ST"]
 
         rows = []
-        for player_name, player_data in data.items():
+        for player_data in data:
             # Start with basic attributes
             row = {
-                "Players": player_name,
+                "Players": player_data.get("name"),
                 "Foot": ""
             }
 
@@ -93,23 +93,18 @@ class SquadOperations:
                 row[pos] = ""
 
             # Populate foot preference if available
-            foot_ratings = player_data.get("foot ratings", {})
-            if isinstance(foot_ratings, dict):
-                left_val = foot_ratings.get('left', 0)
-                right_val = foot_ratings.get('right', 0)
-                if left_val > 75 and right_val > 75:
-                    row["Foot"] = "Both"
-                elif left_val == 100:
-                    row["Foot"] = "Left"
-                else:
-                    row["Foot"] = "Right"
+            left_val = player_data.get("leftRating")
+            right_val = player_data.get("rightRating")
+            if left_val > 75 and right_val > 75:
+                row["Foot"] = "Both"
+            elif left_val == 100:
+                row["Foot"] = "Left"
             else:
-                row["Foot"] = str(foot_ratings)
+                row["Foot"] = "Right"
 
             # Populate position columns from 'positions' dict
-            positions = player_data.get("positions", {})
-            primary = positions.get("primary")
-            secondary = positions.get("secondary")
+            primary = player_data.get("primaryPosition")
+            secondary = player_data.get("secondaryPosition")
 
             if primary in position_columns:
                 row[primary] = primary  # or use "Primary" if you prefer labels
@@ -154,10 +149,8 @@ class SquadOperations:
                 continue
 
             # Find corresponding data to get primary and secondary positions
-            player_data = data.get(player_name, {})
-            positions = player_data.get("positions", {})
-            primary = positions.get("primary")
-            secondary = positions.get("secondary")
+            primary = player_data.get("primaryPosition")
+            secondary = player_data.get("secondaryPosition")
 
             # Apply formatting
             if primary in col_idx_map:

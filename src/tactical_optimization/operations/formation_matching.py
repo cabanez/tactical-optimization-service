@@ -2,10 +2,9 @@
 Formation matching operations for tactical optimization tool.
 """
 
-from typing import Dict, Any
+from typing import Dict, Any, List
 
 from tactical_optimization.data.formations import formations as default_formations
-from tactical_optimization.data.players_tr import players as default_players
 
 
 class FormationOperations:
@@ -20,12 +19,12 @@ class FormationOperations:
     """
 
     @staticmethod
-    def get_best_formations_for_availability(parameters: Dict[str, Any]) -> Dict[str, Any]:
+    def get_best_formations_for_availability(squad: List[Dict[str, Any]]) -> Dict[str, Any]:
         """
         Select optimal formation assuming all squad players are available.
 
         Args:
-            parameters: Dictionary containing team and parameters
+            squad: List of players containing player data
 
         Returns:
             Dictionary containing recommended formation and reasoning
@@ -34,28 +33,19 @@ class FormationOperations:
         print("Analyzing parameters for optimal formation selection...")
 
         # Normalize players: support dict keyed by name or list of player dicts
-        players_source = parameters.get("players") or parameters.get("squad") or default_players
         players_list = []
 
-        if isinstance(players_source, dict):
-            for name, info in players_source.items():
-                primary = info.get("positions", {}).get("primary")
-                secondary = info.get("positions", {}).get("secondary")
-                available = info.get("available", False)  # Default to False if not specified
-                if primary and available:
-                    players_list.append({"name": name, "primary": primary, "secondary": secondary})
-        elif isinstance(players_source, list):
-            for item in players_source:
-                if isinstance(item, dict):
-                    p_name = item.get("name")
-                    primary = item.get("primary") or (item.get("positions", {}).get("primary") if item.get("positions") else None)
-                    secondary = item.get("secondary") or (item.get("positions", {}).get("secondary") if item.get("positions") else None)
-                    available = item.get("available", False)  # Default to False
-                    if primary and available:
-                        players_list.append({"name": p_name, "primary": primary, "secondary": secondary})
-        # else: players_list remains empty
+        for player in squad:
+            if isinstance(player, dict):
+                name = player.get("name")
+                primaryPosition = player.get("primaryPosition")
+                secondaryPosition = player.get("secondaryPosition")
+                available = player.get("available")
+                if primaryPosition and available:
+                    players_list.append({"name": name, "primary": primaryPosition, "secondary": secondaryPosition})
+        print(f"Total available players for formation matching: {players_list}")
 
-        formations_source = parameters.get("formations") or default_formations
+        formations_source = default_formations
 
         def score_formation(formation_map: Dict[str, int]):
             # Inline required_slots logic

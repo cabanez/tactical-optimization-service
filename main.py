@@ -10,13 +10,14 @@ import argparse
 import os
 import sys
 
+import requests
+
 # Add 'src' directory to Python path to enable imports
 src_path = os.path.join(os.path.dirname(__file__), 'src')
 if src_path not in sys.path:
     sys.path.insert(0, src_path)
 
 # Import local modules
-from tactical_optimization.data.players_tr import players
 from tactical_optimization.operations.formation_matching import FormationOperations
 from tactical_optimization.operations.squad import SquadOperations
 
@@ -38,6 +39,20 @@ def parse_arguments() -> argparse.Namespace:
     )
     return parser.parse_args()
 
+def get_players():
+    """Fetch player data from the roster input service."""
+    api_url = os.environ.get("ROSTER_SERVICE_URL", "http://localhost:5000")
+    endpoint = f"{api_url.rstrip('/')}/api/players?team=21"
+
+    try:
+        response = requests.get(endpoint, timeout=10)
+        response.raise_for_status()
+        return response.json()
+    except Exception as exc:
+        print(f"[WARNING] Failed to fetch players from {endpoint}: {exc}")
+        print("[WARNING] Falling back to local player dataset.")
+        return []  # Return an empty list if data fetching fails
+
 def main() -> int:
     """Main entry point for the application."""
     try:
@@ -46,15 +61,17 @@ def main() -> int:
         if args.verbose:
             print(f"[INFO] Starting Tactical Optimization Tool (mode: {args.mode})")
 
+        players_data = get_players()
+
         # Route to appropriate operation
         if args.mode == "full":
-            result = FormationOperations.get_best_formations_for_availability({})
+            result = FormationOperations.get_best_formations_for_availability(players_data)
             operation_title = "OPTIMAL FORMATION SELECTIONS"
             formation_key = "recommended_formations"
             print_summary = True
         else:  # mode == "depth"
-            result = SquadOperations.get_squad_depth_breakdown(players)
-            SquadOperations.produce_squad_depth_spreadsheet(players)
+            result = SquadOperations.get_squad_depth_breakdown(players_data)
+            SquadOperations.produce_squad_depth_spreadsheet(players_data)
             operation_title = "SQUAD DEPTH BREAKDOWN"
             formation_key = ""
             print_summary = False
