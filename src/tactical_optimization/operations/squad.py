@@ -83,9 +83,11 @@ class SquadOperations:
         rows = []
         for player_data in data:
             # Start with basic attributes
+            primary = player_data.get("primaryPosition")
             row = {
                 "Players": player_data.get("name"),
-                "Foot": ""
+                "Foot": "",
+                "PrimaryPosition": primary,
             }
 
             # Initialize all position columns to blank
@@ -103,7 +105,6 @@ class SquadOperations:
                 row["Foot"] = "Right"
 
             # Populate position columns from 'positions' dict
-            primary = player_data.get("primaryPosition")
             secondary = player_data.get("secondaryPosition")
 
             if primary in position_columns:
@@ -113,7 +114,30 @@ class SquadOperations:
 
             rows.append(row)
 
-         # Create DataFrame
+        # Sort rows so GK is at the top and ST is at the bottom
+        position_priority = {
+            "GK": 0,
+            "DC": 1,
+            "DR": 2,
+            "DL": 3,
+            "DM": 4,
+            "WBR": 5,
+            "WBL": 6,
+            "MC": 7,
+            "MR": 8,
+            "ML": 9,
+            "AMC": 10,
+            "AML": 11,
+            "AMR": 12,
+            "ST": 13,
+        }
+
+        def sort_key(row):
+            return (position_priority.get(row.get("PrimaryPosition"), len(position_columns)), row.get("Players") or "")
+
+        rows.sort(key=sort_key)
+
+        # Create DataFrame
         df = pd.DataFrame(rows)
 
         # Set column order: Players, Foot, then all positions
@@ -142,13 +166,19 @@ class SquadOperations:
         # Map column names to column indices
         col_idx_map = {cell.value: cell.column for cell in sheet[1]}
 
+        # Build a lookup by player name so we can style the correct row values.
+        players_by_name = {player_data.get("name"): player_data for player_data in data}
+
         # Iterate through rows (starting from row 2)
         for row in sheet.iter_rows(min_row=2, max_row=sheet.max_row):
             player_name = row[0].value
             if not player_name:
                 continue
 
-            # Find corresponding data to get primary and secondary positions
+            player_data = players_by_name.get(player_name)
+            if not player_data:
+                continue
+
             primary = player_data.get("primaryPosition")
             secondary = player_data.get("secondaryPosition")
 

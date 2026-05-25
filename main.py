@@ -42,7 +42,7 @@ def parse_arguments() -> argparse.Namespace:
 def get_players():
     """Fetch player data from the roster input service."""
     api_url = os.environ.get("ROSTER_SERVICE_URL", "http://localhost:5000")
-    endpoint = f"{api_url.rstrip('/')}/api/players?team=21"
+    endpoint = f"{api_url.rstrip('/')}/api/players?team=30"
 
     try:
         response = requests.get(endpoint, timeout=10)
