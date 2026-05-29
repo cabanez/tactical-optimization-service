@@ -19,7 +19,7 @@ if src_path not in sys.path:
 
 # Import local modules
 from tactical_optimization.operations.formation_matching import FormationOperations
-from tactical_optimization.operations.squad import SquadOperations
+from tactical_optimization.operations.squad_depth import SquadOperations
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command-line arguments."""
