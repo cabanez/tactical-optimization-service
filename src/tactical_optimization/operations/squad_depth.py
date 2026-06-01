@@ -12,12 +12,12 @@ import pandas as pd
 class SquadOperations:
     """
     Squad Operations:
-    1. Get Squad Depth Breakdown: Summarize squad depth by primary and secondary positions and foot preferences.
-    2. Produce Squad Depth Spreadsheet: Export squad depth breakdown to an Excel spreadsheet with position columns populated only for primary and secondary positions.
+    1. Get Squad Depth Summary: Summarize squad depth by primary and secondary positions and foot preferences.
+    2. Produce Squad Depth Report: Export squad depth breakdown to an Excel spreadsheet with position columns populated only for primary and secondary positions.
     """
 
     @staticmethod
-    def get_squad_depth_breakdown(squad: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def get_squad_depth_summary(squad: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Summarize squad depth by primary and secondary positions and foot preferences."""
         primary_counter = Counter()
         secondary_counter = Counter()
@@ -64,7 +64,7 @@ class SquadOperations:
         }
 
     @staticmethod
-    def produce_squad_depth_spreadsheet(data: dict, filename: str = "squad_depth.xlsx"):
+    def get_squad_depth_report(data: dict, filename: str = "squad_depth.xlsx"):
         """
         Export a dictionary to an Excel spreadsheet with position columns populated
         only for primary and secondary positions.
