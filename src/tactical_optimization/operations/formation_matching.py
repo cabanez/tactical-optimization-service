@@ -4,7 +4,7 @@ Formation matching operations for tactical optimization tool.
 
 from typing import Dict, Any, List
 
-from tactical_optimization.data.formations import formations as default_formations
+from tactical_optimization.refdata.formations import formations as default_formations
 
 
 class FormationOperations:
